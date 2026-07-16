@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator WHV Australia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1D5FBF;
+    --blue-dark:#123A73;
+    --green:#1E8E5A;
+    --red:#C0392B;
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --border:#E3E8EF;
+    --text:#1B2431;
+    --text-soft:#6B7688;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Inter', sans-serif; line-height:1.5;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:28px 18px 80px;}
+
+  h1{font-size:24px; font-weight:800; margin:0 0 6px;}
+  .subtitle{color:var(--text-soft); font-size:14.5px; margin:0 0 24px;}
+
+  /* Tabs */
+  .tabs{display:flex; gap:8px; margin-bottom:20px; background:var(--card); padding:6px; border-radius:12px; border:1px solid var(--border);}
+  .tab{
+    flex:1; text-align:center; padding:11px; border-radius:9px; font-weight:700; font-size:14.5px;
+    color:var(--text-soft); cursor:pointer; border:none; background:transparent;
+  }
+  .tab.active{background:var(--blue); color:#fff;}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:20px; margin-bottom:16px;
+  }
+  .card h2{font-size:16px; font-weight:700; margin:0 0 4px;}
+  .card .hint{font-size:13px; color:var(--text-soft); margin:0 0 16px;}
+
+  .field{margin-bottom:14px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{display:block; font-size:13.5px; font-weight:600; margin-bottom:5px;}
+  .field .desc{display:block; font-size:12px; color:var(--text-soft); font-weight:400; margin-top:2px;}
+  .field .input-wrap{
+    display:flex; align-items:center; border:1.5px solid var(--border); border-radius:9px;
+    overflow:hidden; background:#FCFDFE;
+  }
+  .field .input-wrap:focus-within{border-color:var(--blue);}
+  .field .prefix{
+    padding:11px 12px; background:#EEF3FA; color:var(--text-soft); font-size:13.5px; font-weight:600;
+    border-right:1.5px solid var(--border);
+  }
+  .field input{
+    flex:1; border:none; outline:none; padding:11px 12px; font-size:15.5px; font-weight:600;
+    color:var(--text); background:transparent; width:100%;
+  }
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+
+  /* result cards */
+  .result-big{
+    background:linear-gradient(135deg, var(--blue-dark), var(--blue));
+    color:#fff; border-radius:14px; padding:22px; margin-bottom:16px;
+  }
+  .result-big .label{font-size:13px; opacity:.85; margin-bottom:6px; font-weight:600;}
+  .result-big .amount{font-size:30px; font-weight:800; line-height:1.1;}
+  .result-big .amount-sub{font-size:14px; opacity:.85; margin-top:4px;}
+
+  .result-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 0; border-bottom:1px solid var(--border); font-size:14.5px;
+  }
+  .result-row:last-child{border-bottom:none;}
+  .result-row .rlabel{color:var(--text-soft);}
+  .result-row .rvalue{font-weight:700;}
+  .result-row .rvalue.neg{color:var(--red);}
+  .result-row .rvalue.pos{color:var(--green);}
+
+  .period-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .period-card{border:1px solid var(--border); border-radius:10px; padding:14px;}
+  .period-card .ptitle{font-size:12.5px; font-weight:700; color:var(--text-soft); margin-bottom:8px; text-transform:uppercase; letter-spacing:.02em;}
+  .period-card .prow{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
+  .period-card .prow span:last-child{font-weight:600;}
+  .period-card .pnet{margin-top:8px; padding-top:9px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; font-size:14px;}
+  .period-card .pnet span:last-child{font-weight:800; color:var(--green);}
+  .period-card .pidr-total{
+    margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);
+    display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-soft);
+  }
+  .period-card .pidr-total span:last-child{font-weight:700; color:var(--green);}
+
+  .note{
+    background:#FFF8E6; border:1px solid #F0E0AE; border-radius:10px; padding:12px 14px;
+    font-size:12.5px; color:#6B5A1E; margin-top:4px;
+  }
+
+  .super-card{border:1.5px solid #E7D9F5; background:#FBF8FE;}
+  .super-card h2{color:#6B3FA0;}
+  .super-card .hint{color:#5A5266; line-height:1.6;}
+  .result-super{
+    background:#6B3FA0; color:#fff; border-radius:12px; padding:16px 18px; margin-top:14px;
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .result-super .label{font-size:12px; opacity:.85; font-weight:600; letter-spacing:.02em;}
+  .result-super .amount{font-size:22px; font-weight:800;}
+
+  .cat-title{
+    font-size:13px; font-weight:700; color:var(--text-soft); text-transform:uppercase;
+    letter-spacing:.03em; margin:22px 0 10px;
+  }
+  .cat-title:first-child{margin-top:0;}
+
+  .bar-total{
+    display:flex; height:10px; border-radius:6px; overflow:hidden; margin:14px 0 10px; border:1px solid var(--border);
+  }
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--text-soft); margin-bottom:6px;}
+  .legend .dot{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px;}
+
+  footer{text-align:center; color:var(--text-soft); font-size:12px; margin-top:24px;}
+
+  .watermark{
+    position:fixed; bottom:14px; right:16px;
+    font-size:11.5px; font-weight:600; letter-spacing:.02em;
+    color:var(--text-soft); opacity:.55;
+    background:rgba(255,255,255,0.75); backdrop-filter:blur(4px);
+    padding:5px 10px; border-radius:20px; border:1px solid var(--border);
+    z-index:50; pointer-events:none;
+  }
+  @media (max-width:520px){
+    .watermark{ font-size:10.5px; padding:4px 8px; bottom:10px; right:10px; }
+  }
+
+  @media (max-width:520px){
+    .grid2, .period-cards{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kalkulator WHV Australia</h1>
+  <p class="subtitle">Pilih salah satu kalkulator di bawah, lalu isi angkanya. Hasil akan otomatis berubah.</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="gaji">💰 Kalkulator Gaji</button>
+    <button class="tab" data-tab="biaya">🧳 Kalkulator Biaya</button>
+  </div>
+
+  <!-- ===== GAJI ===== -->
+  <div class="panel active" id="panel-gaji">
+
+    <div class="card">
+      <h2>1. Data penghasilan</h2>
+      <p class="hint">Isi sesuai pekerjaan yang kamu incar di Australia.</p>
+      <div class="grid2">
+        <div class="field">
+          <label>Upah per jam</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="g-wage" value="25" step="0.5"></div>
+        </div>
+        <div class="field">
+          <label>Jam kerja / minggu</label>
+          <div class="input-wrap"><input type="number" id="g-hours" value="38" step="1"><span class="prefix">jam</span></div>
+        </div>
+        <div class="field">
+          <label>Kurs AUD ke Rupiah</label>
+          <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="g-kurs" data-fmt="idr" value="12.870"></div>
+        </div>
+        <div class="field">
+          <label>Pajak WHV</label>
+          <div class="input-wrap"><input type="number" id="g-tax" value="15" step="0.5"><span class="prefix">%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Biaya hidup per bulan</h2>
+      <p class="hint">Perkiraan pengeluaran bulanan kamu di Australia, dalam AUD.</p>
+      <div class="grid2">
+        <div class="field">
+          <label>Sewa kamar</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-sewa" value="800" step="10"></div>
+        </div>
+        <div class="field">
+          <label>Makan &amp; belanja</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-makan" value="300" step="10"></div>
+        </div>
+        <div class="field">
+          <label>Transport</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-transport" value="100" step="10"></div>
+        </div>
+        <div class="field">
+          <label>Pulsa &amp; internet</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-pulsa" value="50" step="5"></div>
+        </div>
+        <div class="field">
+          <label>Hiburan &amp; jajan</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-hiburan" value="0" step="10"></div>
+        </div>
+        <div class="field">
+          <label>Asuransi OSHC</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-oshc" value="50" step="5"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Hasil: Sisa tabungan per bulan</h2>
+      <div class="result-big">
+        <div class="label">SISA TABUNGAN / BULAN</div>
+        <div class="amount" id="g-save-idr">Rp —</div>
+        <div class="amount-sub" id="g-save-aud">≈ AUD —</div>
+      </div>
+      <div class="result-row"><span class="rlabel">Penghasilan kotor / bulan</span><span class="rvalue" id="g-kotor">—</span></div>
+      <div class="result-row"><span class="rlabel">Dipotong pajak WHV</span><span class="rvalue neg" id="g-pajak">—</span></div>
+      <div class="result-row"><span class="rlabel">Dipotong biaya hidup</span><span class="rvalue neg" id="g-biaya">—</span></div>
+      <div class="result-row"><span class="rlabel">= Penghasilan bersih (sisa tabungan)</span><span class="rvalue pos" id="g-bersih">—</span></div>
+    </div>
+
+    <div class="card super-card">
+      <h2>Bonus: Dana Pensiun (Superannuation)</h2>
+      <p class="hint">Ini <strong>bukan</strong> bagian dari gajimu dan bukan potongan. Selain upahmu, employer <strong>wajib menambahkan</strong> sejumlah persen ke akun dana pensiun (super) atas namamu. Uang ini <strong>terkunci</strong> — baru bisa dicairkan lewat DASP (Departing Australia Superannuation Payment) setelah visa habis dan kamu benar-benar meninggalkan Australia.</p>
+      <div class="field">
+        <label>Persentase super dari employer</label>
+        <div class="input-wrap"><input type="number" id="g-super" value="12" step="0.5"><span class="prefix">%</span></div>
+      </div>
+      <div class="result-super">
+        <div class="label">DANA SUPER TERKUMPUL / BULAN</div>
+        <div class="amount" id="g-super-out">Rp —</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Rincian per periode waktu</h2>
+      <div class="period-cards" id="g-periods"></div>
+    </div>
+  </div>
+
+  <!-- ===== BIAYA ===== -->
+  <div class="panel" id="panel-biaya">
+
+    <div class="card">
+      <h2>Kurs &amp; biaya dalam AUD</h2>
+      <div class="grid2">
+        <div class="field">
+          <label>Kurs 1 AUD =</label>
+          <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-kurs" data-fmt="idr" value="12.870"></div>
+        </div>
+        <div class="field">
+          <label>Biaya visa (Visa Application Charge)</label>
+          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="b-visaaud" value="650" step="10"></div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px;">
+        <label>Modal wajib yang harus ditunjukkan
+          <span class="desc">Ini tetap milikmu, dipakai untuk biaya hidup awal — bukan biaya yang hilang.</span>
+        </label>
+        <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="b-modalaud" value="5000" step="100"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Rincian biaya persiapan</h2>
+      <p class="hint">Semua angka dalam Rupiah, bisa kamu ubah sesuai kondisimu.</p>
+
+      <div class="cat-title">A · Persiapan di Indonesia</div>
+      <div class="field"><label>Paspor baru <span class="desc">Lewati jika sudah punya</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-paspor" data-fmt="idr" value="650.000"></div></div>
+      <div class="field"><label>SKCK Mabes Polri <span class="desc">Termasuk transport ke Jakarta</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-skck" data-fmt="idr" value="30.000"></div></div>
+      <div class="field"><label>Kursus 3 bulan Kampung Inggris Pare <span class="desc">Kursus + kos + makan</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-kursus" data-fmt="idr" value="8.500.000"></div></div>
+      <div class="field"><label>Tes IELTS resmi <span class="desc">IDP / British Council Surabaya</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-ielts" data-fmt="idr" value="3.500.000"></div></div>
+
+      <div class="cat-title">B · SDUWHV &amp; Visa Australia</div>
+      <div class="field"><label>Pendaftaran SDUWHV <span class="desc">Gratis — pantau sduwhv.imigrasi.go.id</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-sduwhv" data-fmt="idr" value="0"></div></div>
+      <div class="field"><label>Visa Application Charge <span class="desc">Otomatis dari AUD di atas</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" id="b-visa-idr" data-fmt="idr" value="8.365.500" disabled></div></div>
+      <div class="field"><label>Medical Check-Up (MCU) <span class="desc">Klinik resmi panel Australia</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-mcu" data-fmt="idr" value="1.500.000"></div></div>
+      <div class="field"><label>Biometrik VFS Global Jakarta <span class="desc">Service fee + kurir dokumen</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-biometrik" data-fmt="idr" value="800.000"></div></div>
+      <div class="field"><label>Translasi dokumen <span class="desc">Jika diperlukan (opsional)</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-translasi" data-fmt="idr" value="300.000"></div></div>
+
+      <div class="cat-title">C · Keberangkatan</div>
+      <div class="field"><label>Tiket pesawat one-way <span class="desc">Mis. Surabaya → Melbourne/Sydney</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="c-tiket" data-fmt="idr" value="8.500.000"></div></div>
+      <div class="field"><label>Asuransi perjalanan <span class="desc">Disarankan, bukan wajib</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="c-asuransi" data-fmt="idr" value="800.000"></div></div>
+      <div class="field"><label>Modal wajib ditunjukkan <span class="desc">Otomatis dari AUD di atas</span></label>
+        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" id="c-modal-idr" data-fmt="idr" value="64.350.000" disabled></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Total kebutuhan dana</h2>
+      <div class="result-big">
+        <div class="label">TOTAL KESELURUHAN (termasuk modal AUD)</div>
+        <div class="amount" id="b-total-idr">Rp —</div>
+        <div class="amount-sub" id="b-total-aud">≈ AUD —</div>
+      </div>
+      <div class="result-row"><span class="rlabel">A. Persiapan di Indonesia</span><span class="rvalue" id="sum-a">—</span></div>
+      <div class="result-row"><span class="rlabel">B. SDUWHV &amp; Visa</span><span class="rvalue" id="sum-b">—</span></div>
+      <div class="result-row"><span class="rlabel">C. Keberangkatan</span><span class="rvalue" id="sum-c">—</span></div>
+      <div class="bar-total" id="barchart"></div>
+      <div class="legend" id="legend"></div>
+      <div class="result-row"><span class="rlabel">Biaya murni (tanpa modal AUD)</span><span class="rvalue pos" id="b-murni">—</span></div>
+    </div>
+  </div>
+
+  <footer>Angka merupakan estimasi untuk perencanaan pribadi, bukan nasihat finansial atau imigrasi resmi.<br>Dibuat oleh @hasanrdwn_ · Ada kendala? Email rhasanal17@gmail.com</footer>
+</div>
+
+<div class="watermark">@hasanrdwn_</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+const fmtIDR = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const fmtAUD = n => 'AUD ' + n.toLocaleString('id-ID', {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtAUD0 = n => 'AUD ' + Math.round(n).toLocaleString('id-ID');
+const fmtPct = n => (n*100).toLocaleString('id-ID', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
+const val = id => {
+  const el = document.getElementById(id);
+  if(!el) return 0;
+  if(el.dataset.fmt === 'idr'){
+    const digits = el.value.replace(/\D/g,'');
+    return digits === '' ? 0 : parseInt(digits,10);
+  }
+  return parseFloat(el.value) || 0;
+};
+
+/* Live thousand-separator formatting for Rupiah inputs, cursor-preserving */
+function formatIDRInput(el){
+  const before = el.value.length;
+  const cursor = el.selectionStart;
+  const digits = el.value.replace(/\D/g,'');
+  const formatted = digits === '' ? '' : parseInt(digits,10).toLocaleString('id-ID');
+  el.value = formatted;
+  const after = formatted.length;
+  const newPos = Math.max(0, cursor + (after - before));
+  el.setSelectionRange(newPos, newPos);
+}
+document.querySelectorAll('input[data-fmt="idr"]:not([disabled])').forEach(el=>{
+  el.addEventListener('input', ()=>formatIDRInput(el));
+});
+
+function calcGaji(){
+  const wage = val('g-wage'), hours = val('g-hours'), kurs = val('g-kurs'), tax = val('g-tax'), sup = val('g-super');
+  const costs = ['c-sewa','c-makan','c-transport','c-pulsa','c-hiburan','c-oshc'].map(val);
+  const totalCostAUD = costs.reduce((a,b)=>a+b,0);
+
+  const kotorBulan = wage*hours*4.33;
+  const pajakBulan = kotorBulan*(tax/100);
+  const bersihBulan = kotorBulan - pajakBulan - totalCostAUD;
+  const superBulan = wage*hours*4.33*(sup/100)*kurs;
+
+  document.getElementById('g-save-idr').textContent = fmtIDR(bersihBulan*kurs);
+  document.getElementById('g-save-aud').textContent = '≈ ' + fmtAUD(bersihBulan);
+  document.getElementById('g-kotor').textContent = fmtAUD(kotorBulan);
+  document.getElementById('g-pajak').textContent = '-' + fmtAUD(pajakBulan);
+  document.getElementById('g-biaya').textContent = '-' + fmtAUD(totalCostAUD);
+  document.getElementById('g-bersih').textContent = fmtAUD(bersihBulan);
+  document.getElementById('g-super-out').textContent = fmtIDR(superBulan) + ' (≈ ' + fmtAUD(wage*hours*4.33*(sup/100)) + ')';
+
+  const periods = [
+    { label:'Per Hari (8 jam)', kotor: wage*8, biaya: totalCostAUD/(4.33*5) },
+    { label:'Per Minggu', kotor: wage*hours, biaya: totalCostAUD/4.33 },
+    { label:'Per Bulan', kotor: kotorBulan, biaya: totalCostAUD },
+    { label:'Per Tahun (52 mg)', kotor: wage*hours*52, biaya: totalCostAUD*12 },
+  ];
+  const box = document.getElementById('g-periods');
+  box.innerHTML = '';
+  periods.forEach(p=>{
+    const pajak = p.kotor*(tax/100);
+    const bersih = p.kotor - pajak - p.biaya;
+    const div = document.createElement('div');
+    div.className = 'period-card';
+    div.innerHTML = `
+      <div class="ptitle">${p.label}</div>
+      <div class="prow"><span>Kotor</span><span>${fmtAUD(p.kotor)}</span></div>
+      <div class="prow"><span>Pajak</span><span>-${fmtAUD(pajak)}</span></div>
+      <div class="prow"><span>Biaya hidup</span><span>-${fmtAUD(p.biaya)}</span></div>
+      <div class="pnet"><span>Bersih</span><span>${fmtAUD(bersih)}</span></div>
+      <div class="pidr-total"><span>Setara Rupiah</span><span>${fmtIDR(bersih*kurs)}</span></div>`;
+    box.appendChild(div);
+  });
+}
+['g-wage','g-hours','g-kurs','g-tax','g-super','c-sewa','c-makan','c-transport','c-pulsa','c-hiburan','c-oshc']
+  .forEach(id=>document.getElementById(id).addEventListener('input', calcGaji));
+
+const catColors = { a:'#1D5FBF', b:'#1E8E5A', c:'#C0392B' };
+
+function calcBiaya(){
+  const kurs = val('b-kurs'), visaAUD = val('b-visaaud'), modalAUD = val('b-modalaud');
+  const visaIDR = visaAUD*kurs, modalIDR = modalAUD*kurs;
+  document.getElementById('b-visa-idr').value = Math.round(visaIDR).toLocaleString('id-ID');
+  document.getElementById('c-modal-idr').value = Math.round(modalIDR).toLocaleString('id-ID');
+
+  const subtotalA = ['a-paspor','a-skck','a-kursus','a-ielts'].map(val).reduce((x,y)=>x+y,0);
+  const subtotalB = val('b-sduwhv') + visaIDR + val('b-mcu') + val('b-biometrik') + val('b-translasi');
+  const subtotalC = val('c-tiket') + val('c-asuransi') + modalIDR;
+  const total = subtotalA + subtotalB + subtotalC;
+  const murni = total - modalIDR;
+
+  document.getElementById('sum-a').textContent = fmtIDR(subtotalA);
+  document.getElementById('sum-b').textContent = fmtIDR(subtotalB);
+  document.getElementById('sum-c').textContent = fmtIDR(subtotalC);
+  document.getElementById('b-total-idr').textContent = fmtIDR(total);
+  document.getElementById('b-total-aud').textContent = '≈ ' + fmtAUD0(total/kurs);
+  document.getElementById('b-murni').textContent = fmtIDR(murni);
+
+  const bar = document.getElementById('barchart');
+  const legend = document.getElementById('legend');
+  bar.innerHTML = ''; legend.innerHTML = '';
+  [['A. Persiapan Indonesia', subtotalA, catColors.a], ['B. SDUWHV & Visa', subtotalB, catColors.b], ['C. Keberangkatan', subtotalC, catColors.c]].forEach(([label,amount,color])=>{
+    const p = total===0 ? 0 : (amount/total)*100;
+    const seg = document.createElement('div');
+    seg.style.width = p+'%'; seg.style.background = color; seg.style.height='100%';
+    bar.appendChild(seg);
+    const li = document.createElement('span');
+    li.innerHTML = `<span class="dot" style="background:${color}"></span>${label} (${fmtPct(total===0?0:amount/total)})`;
+    legend.appendChild(li);
+  });
+}
+['b-kurs','b-visaaud','b-modalaud','a-paspor','a-skck','a-kursus','a-ielts','b-sduwhv','b-mcu','b-biometrik','b-translasi','c-tiket','c-asuransi']
+  .forEach(id=>document.getElementById(id).addEventListener('input', calcBiaya));
+
+calcGaji();
+calcBiaya();
+</script>
+</body>
+</html>
