@@ -1,448 +1,352 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalkulator WHV Australia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --blue:#1D5FBF;
-    --blue-dark:#123A73;
-    --green:#1E8E5A;
-    --red:#C0392B;
-    --bg:#F5F7FA;
-    --card:#FFFFFF;
-    --border:#E3E8EF;
-    --text:#1B2431;
-    --text-soft:#6B7688;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:'Inter', sans-serif; line-height:1.5;
-  }
-  .wrap{max-width:760px; margin:0 auto; padding:28px 18px 80px;}
+:root{
+  color-scheme:light;
+  --bg:#F3F6F6; --card:#fff; --line:#E4EAEA; --ink:#0E1A1F; --soft:#6A7B80;
+  --acc:#0F8F7F; --acc-soft:#E3F4F1; --neg:#D8564A; --field:#F7FAFA;
+  --hero1:#0B2E33; --hero2:#0F8F7F; --pur:#6D4AC2; --pur-soft:#F0EBFB;
+  --nav:rgba(255,255,255,.88); --sh:0 1px 2px rgba(14,26,31,.04),0 8px 24px rgba(14,26,31,.05);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --bg:#0B1114; --card:#131B1F; --line:#243036; --ink:#E9F1F2; --soft:#8FA2A8;
+  --acc:#2FC4AE; --acc-soft:#14312E; --neg:#F0776B; --field:#0F171A; --pur:#B197F0; --pur-soft:#1E1932;
+  --nav:rgba(19,27,31,.88); --sh:0 8px 24px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#0B1114; --card:#131B1F; --line:#243036; --ink:#E9F1F2; --soft:#8FA2A8;
+  --acc:#2FC4AE; --acc-soft:#14312E; --neg:#F0776B; --field:#0F171A; --pur:#B197F0; --pur-soft:#1E1932;
+  --nav:rgba(19,27,31,.88); --sh:0 8px 24px rgba(0,0,0,.35);}
+:root{--glass:rgba(255,255,255,.7);--b1:#86DCCB;--b2:#BDAAF7;--b3:#FFC9A0;--dot:rgba(15,143,127,.32);--ga:#E2F6F1;--gb:#F0ECFC;--gc:#FFF0E2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(19,27,31,.7);--b1:#0F4A45;--b2:#2C2255;--b3:#4A2E1A;--dot:rgba(255,255,255,.08);--ga:#0B1A1C;--gb:#12111F;--gc:#1A130F}}
+:root[data-theme="dark"]{--glass:rgba(19,27,31,.7);--b1:#0F4A45;--b2:#2C2255;--b3:#4A2E1A;--dot:rgba(255,255,255,.08);--ga:#0B1A1C;--gb:#12111F;--gc:#1A130F}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(170deg,var(--ga),var(--gb) 55%,var(--gc))}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.9}
+.bg i:nth-child(1){width:440px;height:440px;left:-130px;top:-110px;background:var(--b1);animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:400px;height:400px;right:-150px;top:32%;background:var(--b2);animation:drift 27s ease-in-out infinite alternate-reverse}
+.bg i:nth-child(3){width:360px;height:360px;left:8%;bottom:-130px;background:var(--b3);animation:drift 31s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1.3px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
+.tg{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);display:grid;place-items:center;font-size:18px;cursor:pointer;flex:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s}
+.tg:active{transform:scale(.9) rotate(20deg)}
+header>div:nth-child(2){min-width:0}
+@media (max-width:420px){.handle{display:none}.tg{margin-left:auto}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:680px;margin:0 auto;padding:22px 16px 130px}
 
-  h1{font-size:24px; font-weight:800; margin:0 0 6px;}
-  .subtitle{color:var(--text-soft); font-size:14.5px; margin:0 0 24px;}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:46px;height:46px;border-radius:15px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:22px;animation:fly 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fly{from{transform:translate(-30px,18px) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:20px;font-weight:700;margin:0;line-height:1.2;letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--soft);margin:2px 0 0}
+.handle{margin-left:auto;font-size:11px;font-weight:500;color:var(--soft);background:var(--card);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
 
-  /* Tabs */
-  .tabs{display:flex; gap:8px; margin-bottom:20px; background:var(--card); padding:6px; border-radius:12px; border:1px solid var(--border);}
-  .tab{
-    flex:1; text-align:center; padding:11px; border-radius:9px; font-weight:700; font-size:14.5px;
-    color:var(--text-soft); cursor:pointer; border:none; background:transparent;
-  }
-  .tab.active{background:var(--blue); color:#fff;}
+.panel{display:none}
+.panel.on{display:block;animation:swap .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise>*{animation:swap .6s cubic-bezier(.2,.8,.2,1) both}
+.rise>*:nth-child(2){animation-delay:.07s}.rise>*:nth-child(3){animation-delay:.14s}.rise>*:nth-child(4){animation-delay:.21s}.rise>*:nth-child(5){animation-delay:.28s}
 
-  .panel{display:none;}
-  .panel.active{display:block;}
+.card{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ch .ic{width:34px;height:34px;border-radius:11px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:17px}
+.ch h2{font-size:15px;font-weight:600;margin:0;line-height:1.25}
+.ch p{font-size:11.5px;color:var(--soft);margin:0}
 
-  .card{
-    background:var(--card); border:1px solid var(--border); border-radius:14px;
-    padding:20px; margin-bottom:16px;
-  }
-  .card h2{font-size:16px; font-weight:700; margin:0 0 4px;}
-  .card .hint{font-size:13px; color:var(--text-soft); margin:0 0 16px;}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f.full{grid-column:1/-1}
+.f label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--soft);margin-bottom:6px}
+.f label .i{color:var(--acc)}
+.f .d{display:block;font-size:11px;color:var(--soft);opacity:.85;margin:-3px 0 6px;font-weight:400}
+.in{display:flex;align-items:center;background:var(--field);border:1.5px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.in:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.in b{font-weight:600;font-size:12px;color:var(--soft);padding:0 4px 0 13px}
+.in b.x{padding:0 13px 0 4px}
+.in input{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:600 16px 'Poppins',sans-serif;padding:12px 13px}
+.in b+input{padding-left:6px}
+.in input:disabled{opacity:.6}
+.in input::-webkit-inner-spin-button{opacity:.4}
 
-  .field{margin-bottom:14px;}
-  .field:last-child{margin-bottom:0;}
-  .field label{display:block; font-size:13.5px; font-weight:600; margin-bottom:5px;}
-  .field .desc{display:block; font-size:12px; color:var(--text-soft); font-weight:400; margin-top:2px;}
-  .field .input-wrap{
-    display:flex; align-items:center; border:1.5px solid var(--border); border-radius:9px;
-    overflow:hidden; background:#FCFDFE;
-  }
-  .field .input-wrap:focus-within{border-color:var(--blue);}
-  .field .prefix{
-    padding:11px 12px; background:#EEF3FA; color:var(--text-soft); font-size:13.5px; font-weight:600;
-    border-right:1.5px solid var(--border);
-  }
-  .field input{
-    flex:1; border:none; outline:none; padding:11px 12px; font-size:15.5px; font-weight:600;
-    color:var(--text); background:transparent; width:100%;
-  }
-  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:24px 22px;margin-bottom:14px;background:linear-gradient(145deg,var(--hero1),var(--hero2))}
+.hero::after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero .l{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:500;opacity:.85;position:relative}
+.hero .n{font-size:clamp(26px,8vw,36px);font-weight:700;line-height:1.15;margin-top:8px;letter-spacing:-.02em;overflow-wrap:anywhere;position:relative}
+.hero .s{font-size:13px;opacity:.8;margin-top:2px;position:relative}
 
-  /* result cards */
-  .result-big{
-    background:linear-gradient(135deg, var(--blue-dark), var(--blue));
-    color:#fff; border-radius:14px; padding:22px; margin-bottom:16px;
-  }
-  .result-big .label{font-size:13px; opacity:.85; margin-bottom:6px; font-weight:600;}
-  .result-big .amount{font-size:30px; font-weight:800; line-height:1.1;}
-  .result-big .amount-sub{font-size:14px; opacity:.85; margin-top:4px;}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.row:last-child{border:0;padding-bottom:0}
+.row .k{display:flex;align-items:center;gap:9px;color:var(--soft)}
+.row .v{font-weight:600;text-align:right}
+.neg{color:var(--neg)}.pos{color:var(--acc)}
 
-  .result-row{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:12px 0; border-bottom:1px solid var(--border); font-size:14.5px;
-  }
-  .result-row:last-child{border-bottom:none;}
-  .result-row .rlabel{color:var(--text-soft);}
-  .result-row .rvalue{font-weight:700;}
-  .result-row .rvalue.neg{color:var(--red);}
-  .result-row .rvalue.pos{color:var(--green);}
+.sup{background:var(--pur-soft);border-color:transparent}
+.sup .ch .ic{background:var(--card);color:var(--pur)}
+.sup .note{font-size:12.5px;color:var(--soft);line-height:1.65;margin:0 0 14px}
+.sup .note strong{color:var(--ink);font-weight:600}
+.supout{margin-top:14px;background:var(--pur);color:#fff;border-radius:16px;padding:14px 16px}
+.supout .l{font-size:11px;opacity:.85;display:flex;gap:6px;align-items:center}
+.supout .n{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.supout .s{font-size:12px;opacity:.85}
 
-  .period-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .period-card{border:1px solid var(--border); border-radius:10px; padding:14px;}
-  .period-card .ptitle{font-size:12.5px; font-weight:700; color:var(--text-soft); margin-bottom:8px; text-transform:uppercase; letter-spacing:.02em;}
-  .period-card .prow{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
-  .period-card .prow span:last-child{font-weight:600;}
-  .period-card .pnet{margin-top:8px; padding-top:9px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; font-size:14px;}
-  .period-card .pnet span:last-child{font-weight:800; color:var(--green);}
-  .period-card .pidr-total{
-    margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);
-    display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-soft);
-  }
-  .period-card .pidr-total span:last-child{font-weight:700; color:var(--green);}
+.per{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--field)}
+.pc h3{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin:0 0 10px;color:var(--acc)}
+.pc div{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--soft);margin-bottom:5px}
+.pc div b{font-weight:600;color:var(--ink)}
+.pc .tot{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink)}
+.pc .tot b{color:var(--acc);font-weight:700}
+.pc .idr{margin:0;font-size:11.5px}
 
-  .note{
-    background:#FFF8E6; border:1px solid #F0E0AE; border-radius:10px; padding:12px 14px;
-    font-size:12.5px; color:#6B5A1E; margin-top:4px;
-  }
+.cat{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;margin:6px 0 12px;color:var(--ink)}
+.cat span{width:8px;height:8px;border-radius:3px}
+.stack{display:grid;gap:12px;margin-bottom:22px}
+.stack:last-child{margin-bottom:0}
+.bar{display:flex;gap:3px;height:12px;margin:16px 0 12px}
+.bar i{display:block;height:100%;border-radius:6px;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.lg{display:grid;gap:6px;font-size:12px;color:var(--soft);margin-bottom:14px}
+.lg span{display:flex;align-items:center;gap:7px}.lg em{width:9px;height:9px;border-radius:3px;display:inline-block}
 
-  .super-card{border:1.5px solid #E7D9F5; background:#FBF8FE;}
-  .super-card h2{color:#6B3FA0;}
-  .super-card .hint{color:#5A5266; line-height:1.6;}
-  .result-super{
-    background:#6B3FA0; color:#fff; border-radius:12px; padding:16px 18px; margin-top:14px;
-    display:flex; flex-direction:column; gap:4px;
-  }
-  .result-super .label{font-size:12px; opacity:.85; font-weight:600; letter-spacing:.02em;}
-  .result-super .amount{font-size:22px; font-weight:800;}
+footer{text-align:center;color:var(--soft);font-size:11.5px;margin-top:20px;line-height:1.7}
 
-  .cat-title{
-    font-size:13px; font-weight:700; color:var(--text-soft); text-transform:uppercase;
-    letter-spacing:.03em; margin:22px 0 10px;
-  }
-  .cat-title:first-child{margin-top:0;}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:20}
+nav div{pointer-events:auto;display:flex;gap:4px;padding:5px;width:100%;max-width:420px;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(14,26,31,.14)}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:var(--soft);font:600 13px 'Poppins',sans-serif;padding:12px 8px;border-radius:17px;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+nav button:active{transform:scale(.96)}
+nav button.on{background:var(--acc);color:#fff}
+nav .i{font-size:18px}
 
-  .bar-total{
-    display:flex; height:10px; border-radius:6px; overflow:hidden; margin:14px 0 10px; border:1px solid var(--border);
-  }
-  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--text-soft); margin-bottom:6px;}
-  .legend .dot{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px;}
-
-  footer{text-align:center; color:var(--text-soft); font-size:12px; margin-top:24px;}
-
-  .watermark{
-    position:fixed; bottom:14px; right:16px;
-    font-size:11.5px; font-weight:600; letter-spacing:.02em;
-    color:var(--text-soft); opacity:.55;
-    background:rgba(255,255,255,0.75); backdrop-filter:blur(4px);
-    padding:5px 10px; border-radius:20px; border:1px solid var(--border);
-    z-index:50; pointer-events:none;
-  }
-  @media (max-width:520px){
-    .watermark{ font-size:10.5px; padding:4px 8px; bottom:10px; right:10px; }
-  }
-
-  @media (max-width:520px){
-    .grid2, .period-cards{grid-template-columns:1fr;}
-  }
+@media (max-width:380px){.grid{gap:10px}.card{padding:15px;border-radius:20px}.per{grid-template-columns:1fr}}
+@media (min-width:560px){.per{grid-template-columns:repeat(2,1fr)}.grid{gap:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6M16 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M9 18h5"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 8.97a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5 8.5 10.5 2 17M16 7h6v6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5zM6 12v5c3 3 9 3 12 0v-5"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+</defs></svg>
+
 <div class="wrap">
-  <h1>Kalkulator WHV Australia</h1>
-  <p class="subtitle">Pilih salah satu kalkulator di bawah, lalu isi angkanya. Hasil akan otomatis berubah.</p>
+  <header>
+    <div class="logo"><i data-i="plane"></i></div>
+    <div><h1>Kalkulator WHV</h1><p class="sub">Hitung gaji &amp; biaya ke Australia</p></div>
+    <span class="handle">@hasanrdwn_</span>
+    <button class="tg" id="tg" type="button"></button>
+  </header>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="gaji">💰 Kalkulator Gaji</button>
-    <button class="tab" data-tab="biaya">🧳 Kalkulator Biaya</button>
-  </div>
+  <section class="panel on rise" id="p-gaji">
+    <div class="card"><div class="ch"><div class="ic"><i data-i="briefcase"></i></div><div><h2>Data penghasilan</h2><p>Sesuai pekerjaan yang kamu incar</p></div></div><div class="grid" id="form-income"></div></div>
+    <div class="card"><div class="ch"><div class="ic"><i data-i="wallet"></i></div><div><h2>Biaya hidup per bulan</h2><p>Perkiraan dalam AUD</p></div></div><div class="grid" id="form-costs"></div></div>
 
-  <!-- ===== GAJI ===== -->
-  <div class="panel active" id="panel-gaji">
-
+    <div class="hero"><div class="l"><i data-i="trend"></i>SISA TABUNGAN / BULAN</div><div class="n" id="g-save-idr">Rp —</div><div class="s" id="g-save-aud">≈ AUD —</div></div>
     <div class="card">
-      <h2>1. Data penghasilan</h2>
-      <p class="hint">Isi sesuai pekerjaan yang kamu incar di Australia.</p>
-      <div class="grid2">
-        <div class="field">
-          <label>Upah per jam</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="g-wage" value="25" step="0.5"></div>
-        </div>
-        <div class="field">
-          <label>Jam kerja / minggu</label>
-          <div class="input-wrap"><input type="number" id="g-hours" value="38" step="1"><span class="prefix">jam</span></div>
-        </div>
-        <div class="field">
-          <label>Kurs AUD ke Rupiah</label>
-          <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="g-kurs" data-fmt="idr" value="12.870"></div>
-        </div>
-        <div class="field">
-          <label>Pajak WHV</label>
-          <div class="input-wrap"><input type="number" id="g-tax" value="15" step="0.5"><span class="prefix">%</span></div>
-        </div>
+      <div class="row"><span class="k"><i data-i="dollar"></i>Penghasilan kotor / bulan</span><span class="v" id="g-kotor">—</span></div>
+      <div class="row"><span class="k"><i data-i="percent"></i>Pajak WHV</span><span class="v neg" id="g-pajak">—</span></div>
+      <div class="row"><span class="k"><i data-i="home"></i>Biaya hidup</span><span class="v neg" id="g-biaya">—</span></div>
+      <div class="row"><span class="k"><i data-i="trend"></i>Sisa tabungan</span><span class="v pos" id="g-bersih">—</span></div>
+    </div>
+
+    <div class="card"><div class="ch"><div class="ic"><i data-i="cal"></i></div><div><h2>Rincian per periode</h2><p>Setelah pajak dan biaya hidup</p></div></div><div class="per" id="g-periods"></div></div>
+  </section>
+
+  <section class="panel rise" id="p-super">
+    <div class="card sup">
+      <div class="ch"><div class="ic"><i data-i="lock"></i></div><div><h2>Bonus: dana pensiun (super)</h2><p>Terkunci sampai kamu pulang</p></div></div>
+      <p class="note">Ini <strong>bukan</strong> bagian dari gajimu dan bukan potongan. Selain upahmu, employer <strong>wajib menambahkan</strong> sejumlah persen ke akun super atas namamu. Uang ini <strong>terkunci</strong> dan baru bisa dicairkan lewat DASP (Departing Australia Superannuation Payment) setelah visa habis dan kamu meninggalkan Australia.</p>
+      <div class="grid"><div class="f full" id="form-super"></div></div>
+      <div class="supout"><div class="l"><i data-i="gift"></i>SUPER TERKUMPUL / BULAN</div><div class="n" id="g-super-idr">Rp —</div><div class="s" id="g-super-aud">≈ AUD —</div></div>
+      <div style="margin-top:8px">
+        <div class="row"><span class="k"><i data-i="dollar"></i>Dasar: gaji kotor / bulan</span><span class="v" id="s-base">—</span></div>
+        <div class="row"><span class="k"><i data-i="cal"></i>Estimasi selama 12 bulan</span><span class="v" id="s-year">—</span></div>
       </div>
     </div>
 
+    
+  </section>
+
+  <section class="panel rise" id="p-biaya">
+    <div class="card"><div class="ch"><div class="ic"><i data-i="globe"></i></div><div><h2>Kurs &amp; biaya dalam AUD</h2><p>Dasar konversi ke Rupiah</p></div></div><div class="grid" id="form-aud"></div></div>
+    <div class="card"><div class="ch"><div class="ic"><i data-i="file"></i></div><div><h2>Rincian biaya persiapan</h2><p>Semua dalam Rupiah, bisa kamu ubah</p></div></div><div id="form-biaya"></div></div>
+
+    <div class="hero"><div class="l"><i data-i="calc"></i>TOTAL KEBUTUHAN DANA (termasuk modal)</div><div class="n" id="b-total-idr">Rp —</div><div class="s" id="b-total-aud">≈ AUD —</div></div>
     <div class="card">
-      <h2>2. Biaya hidup per bulan</h2>
-      <p class="hint">Perkiraan pengeluaran bulanan kamu di Australia, dalam AUD.</p>
-      <div class="grid2">
-        <div class="field">
-          <label>Sewa kamar</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-sewa" value="800" step="10"></div>
-        </div>
-        <div class="field">
-          <label>Makan &amp; belanja</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-makan" value="300" step="10"></div>
-        </div>
-        <div class="field">
-          <label>Transport</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-transport" value="100" step="10"></div>
-        </div>
-        <div class="field">
-          <label>Pulsa &amp; internet</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-pulsa" value="50" step="5"></div>
-        </div>
-        <div class="field">
-          <label>Hiburan &amp; jajan</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-hiburan" value="0" step="10"></div>
-        </div>
-        <div class="field">
-          <label>Asuransi OSHC</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="c-oshc" value="50" step="5"></div>
-        </div>
-      </div>
+      <div class="bar" id="bar"></div><div class="lg" id="legend"></div>
+      <div class="row"><span class="k">A · Persiapan di Indonesia</span><span class="v" id="sum-a">—</span></div>
+      <div class="row"><span class="k">B · Ballot &amp; Visa</span><span class="v" id="sum-b">—</span></div>
+      <div class="row"><span class="k">C · Keberangkatan</span><span class="v" id="sum-c">—</span></div>
+      <div class="row"><span class="k"><i data-i="wallet"></i>Biaya murni (di luar saldo mengendap)</span><span class="v pos" id="b-murni">—</span></div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>Hasil: Sisa tabungan per bulan</h2>
-      <div class="result-big">
-        <div class="label">SISA TABUNGAN / BULAN</div>
-        <div class="amount" id="g-save-idr">Rp —</div>
-        <div class="amount-sub" id="g-save-aud">≈ AUD —</div>
-      </div>
-      <div class="result-row"><span class="rlabel">Penghasilan kotor / bulan</span><span class="rvalue" id="g-kotor">—</span></div>
-      <div class="result-row"><span class="rlabel">Dipotong pajak WHV</span><span class="rvalue neg" id="g-pajak">—</span></div>
-      <div class="result-row"><span class="rlabel">Dipotong biaya hidup</span><span class="rvalue neg" id="g-biaya">—</span></div>
-      <div class="result-row"><span class="rlabel">= Penghasilan bersih (sisa tabungan)</span><span class="rvalue pos" id="g-bersih">—</span></div>
-    </div>
-
-    <div class="card super-card">
-      <h2>Bonus: Dana Pensiun (Superannuation)</h2>
-      <p class="hint">Ini <strong>bukan</strong> bagian dari gajimu dan bukan potongan. Selain upahmu, employer <strong>wajib menambahkan</strong> sejumlah persen ke akun dana pensiun (super) atas namamu. Uang ini <strong>terkunci</strong> — baru bisa dicairkan lewat DASP (Departing Australia Superannuation Payment) setelah visa habis dan kamu benar-benar meninggalkan Australia.</p>
-      <div class="field">
-        <label>Persentase super dari employer</label>
-        <div class="input-wrap"><input type="number" id="g-super" value="12" step="0.5"><span class="prefix">%</span></div>
-      </div>
-      <div class="result-super">
-        <div class="label">DANA SUPER TERKUMPUL / BULAN</div>
-        <div class="amount" id="g-super-out">Rp —</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Rincian per periode waktu</h2>
-      <div class="period-cards" id="g-periods"></div>
-    </div>
-  </div>
-
-  <!-- ===== BIAYA ===== -->
-  <div class="panel" id="panel-biaya">
-
-    <div class="card">
-      <h2>Kurs &amp; biaya dalam AUD</h2>
-      <div class="grid2">
-        <div class="field">
-          <label>Kurs 1 AUD =</label>
-          <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-kurs" data-fmt="idr" value="12.870"></div>
-        </div>
-        <div class="field">
-          <label>Biaya visa (Visa Application Charge)</label>
-          <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="b-visaaud" value="650" step="10"></div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px;">
-        <label>Modal wajib yang harus ditunjukkan
-          <span class="desc">Ini tetap milikmu, dipakai untuk biaya hidup awal — bukan biaya yang hilang.</span>
-        </label>
-        <div class="input-wrap"><span class="prefix">AUD</span><input type="number" id="b-modalaud" value="5000" step="100"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Rincian biaya persiapan</h2>
-      <p class="hint">Semua angka dalam Rupiah, bisa kamu ubah sesuai kondisimu.</p>
-
-      <div class="cat-title">A · Persiapan di Indonesia</div>
-      <div class="field"><label>Paspor baru <span class="desc">Lewati jika sudah punya</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-paspor" data-fmt="idr" value="650.000"></div></div>
-      <div class="field"><label>SKCK Mabes Polri <span class="desc">Termasuk transport ke Jakarta</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-skck" data-fmt="idr" value="30.000"></div></div>
-      <div class="field"><label>Kursus 3 bulan Kampung Inggris Pare <span class="desc">Kursus + kos + makan</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-kursus" data-fmt="idr" value="8.500.000"></div></div>
-      <div class="field"><label>Tes IELTS resmi <span class="desc">IDP / British Council Surabaya</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="a-ielts" data-fmt="idr" value="3.500.000"></div></div>
-
-      <div class="cat-title">B · SDUWHV &amp; Visa Australia</div>
-      <div class="field"><label>Pendaftaran SDUWHV <span class="desc">Gratis — pantau sduwhv.imigrasi.go.id</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-sduwhv" data-fmt="idr" value="0"></div></div>
-      <div class="field"><label>Visa Application Charge <span class="desc">Otomatis dari AUD di atas</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" id="b-visa-idr" data-fmt="idr" value="8.365.500" disabled></div></div>
-      <div class="field"><label>Medical Check-Up (MCU) <span class="desc">Klinik resmi panel Australia</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-mcu" data-fmt="idr" value="1.500.000"></div></div>
-      <div class="field"><label>Biometrik VFS Global Jakarta <span class="desc">Service fee + kurir dokumen</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-biometrik" data-fmt="idr" value="800.000"></div></div>
-      <div class="field"><label>Translasi dokumen <span class="desc">Jika diperlukan (opsional)</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="b-translasi" data-fmt="idr" value="300.000"></div></div>
-
-      <div class="cat-title">C · Keberangkatan</div>
-      <div class="field"><label>Tiket pesawat one-way <span class="desc">Mis. Surabaya → Melbourne/Sydney</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="c-tiket" data-fmt="idr" value="8.500.000"></div></div>
-      <div class="field"><label>Asuransi perjalanan <span class="desc">Disarankan, bukan wajib</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" inputmode="numeric" id="c-asuransi" data-fmt="idr" value="800.000"></div></div>
-      <div class="field"><label>Modal wajib ditunjukkan <span class="desc">Otomatis dari AUD di atas</span></label>
-        <div class="input-wrap"><span class="prefix">Rp</span><input type="text" id="c-modal-idr" data-fmt="idr" value="64.350.000" disabled></div></div>
-    </div>
-
-    <div class="card">
-      <h2>Total kebutuhan dana</h2>
-      <div class="result-big">
-        <div class="label">TOTAL KESELURUHAN (termasuk modal AUD)</div>
-        <div class="amount" id="b-total-idr">Rp —</div>
-        <div class="amount-sub" id="b-total-aud">≈ AUD —</div>
-      </div>
-      <div class="result-row"><span class="rlabel">A. Persiapan di Indonesia</span><span class="rvalue" id="sum-a">—</span></div>
-      <div class="result-row"><span class="rlabel">B. SDUWHV &amp; Visa</span><span class="rvalue" id="sum-b">—</span></div>
-      <div class="result-row"><span class="rlabel">C. Keberangkatan</span><span class="rvalue" id="sum-c">—</span></div>
-      <div class="bar-total" id="barchart"></div>
-      <div class="legend" id="legend"></div>
-      <div class="result-row"><span class="rlabel">Biaya murni (tanpa modal AUD)</span><span class="rvalue pos" id="b-murni">—</span></div>
-    </div>
-  </div>
-
-  <footer>Angka merupakan estimasi untuk perencanaan pribadi, bukan nasihat finansial atau imigrasi resmi.<br>Dibuat oleh @hasanrdwn_ · Ada kendala? Email rhasanal17@gmail.com</footer>
+  <footer>Angka hanya estimasi untuk perencanaan pribadi, bukan nasihat finansial atau imigrasi resmi.<br>Dibuat oleh @hasanrdwn_ · Kendala? rhasanal17@gmail.com</footer>
 </div>
 
-<div class="watermark">@hasanrdwn_</div>
+<nav><div>
+  <button class="on" data-t="gaji"><i data-i="trend"></i>Gaji</button>
+  <button data-t="biaya"><i data-i="wallet"></i>Biaya</button>
+  <button data-t="super"><i data-i="lock"></i>Super</button>
+</div></nav>
 
 <script>
-document.querySelectorAll('.tab').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
-  });
-});
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const fIDR = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const fAUD = n => 'AUD ' + n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fAUD0 = n => 'AUD ' + Math.round(n).toLocaleString('id-ID');
+const fPct = n => (n*100).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const val = id => { const e=$(id); if(!e) return 0;
+  if(e.dataset.idr){ const d=e.value.replace(/\D/g,''); return d===''?0:parseInt(d,10); }
+  return parseFloat(e.value)||0; };
 
-const fmtIDR = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-const fmtAUD = n => 'AUD ' + n.toLocaleString('id-ID', {minimumFractionDigits:2, maximumFractionDigits:2});
-const fmtAUD0 = n => 'AUD ' + Math.round(n).toLocaleString('id-ID');
-const fmtPct = n => (n*100).toLocaleString('id-ID', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
-const val = id => {
-  const el = document.getElementById(id);
-  if(!el) return 0;
-  if(el.dataset.fmt === 'idr'){
-    const digits = el.value.replace(/\D/g,'');
-    return digits === '' ? 0 : parseInt(digits,10);
-  }
-  return parseFloat(el.value) || 0;
-};
-
-/* Live thousand-separator formatting for Rupiah inputs, cursor-preserving */
-function formatIDRInput(el){
-  const before = el.value.length;
-  const cursor = el.selectionStart;
-  const digits = el.value.replace(/\D/g,'');
-  const formatted = digits === '' ? '' : parseInt(digits,10).toLocaleString('id-ID');
-  el.value = formatted;
-  const after = formatted.length;
-  const newPos = Math.max(0, cursor + (after - before));
-  el.setSelectionRange(newPos, newPos);
+/* field builder */
+function field(id,label,icon,o={}){
+  const pre = o.p?`<b>${o.p}</b>`:'', suf = o.x?`<b class="x">${o.x}</b>`:'';
+  const attr = o.idr?`type="text" inputmode="numeric" data-idr="1"`:`type="number" inputmode="decimal" step="${o.s||1}"`;
+  return `<div class="f ${o.full?'full':''}"><label>${ic(icon)}${label}</label>${o.d?`<span class="d">${o.d}</span>`:''}<div class="in">${pre}<input id="${id}" ${attr} value="${o.v}" ${o.dis?'disabled':''}>${suf}</div></div>`;
 }
-document.querySelectorAll('input[data-fmt="idr"]:not([disabled])').forEach(el=>{
-  el.addEventListener('input', ()=>formatIDRInput(el));
-});
+$('form-income').innerHTML =
+  field('g-wage','Upah per jam','dollar',{p:'AUD',v:25,s:.5}) +
+  field('g-hours','Jam / minggu','clock',{x:'jam',v:38}) +
+  field('g-kurs','Kurs AUD','globe',{p:'Rp',v:'12.870',idr:1}) +
+  field('g-tax','Pajak WHV','percent',{x:'%',v:15,s:.5});
+$('form-costs').innerHTML = [
+  ['c-sewa','Sewa kamar','home',800,10],['c-makan','Makan & belanja','utensils',300,10],
+  ['c-transport','Transport','bus',100,10],['c-pulsa','Pulsa & internet','phone',50,5],
+  ['c-hiburan','Hiburan & jajan','smile',0,10],['c-oshc','Asuransi OSHC','shield',50,5]
+].map(([id,l,i,v,s])=>field(id,l,i,{p:'AUD',v,s})).join('');
+$('form-super').innerHTML = field('g-super','Persentase super dari employer','percent',{x:'%',v:12,s:.5,full:1});
+$('form-aud').innerHTML =
+  field('b-kurs','Kurs 1 AUD =','globe',{p:'Rp',v:'12.870',idr:1}) +
+  field('b-visaaud','Biaya visa (VAC)','file',{p:'AUD',v:840,s:10}) +
+  field('b-ballotaud','Registrasi ballot','cal',{p:'AUD',v:25,s:5}) +
+  field('b-modalaud','Modal wajib ditunjukkan','wallet',{p:'AUD',v:5000,s:100,full:1,d:'Tetap milikmu untuk biaya hidup awal, bukan biaya yang hilang.'});
+
+const groups = [
+  ['A · Persiapan di Indonesia','#0F8F7F',[
+    ['a-paspor','Paspor baru','book','650.000','Lewati jika sudah punya'],
+    ['a-skck','SKCK Mabes Polri','file','30.000','Termasuk transport ke Jakarta'],
+    ['a-kursus','Biaya kursus','cap','8.500.000','Kursus bahasa Inggris, termasuk kos + makan jika perlu'],
+    ['a-ielts','Tes IELTS / PTE','type','3.500.000','Pilih salah satu tes bahasa Inggris yang kamu ambil']]],
+  ['B · Ballot & Visa Australia','#6D4AC2',[
+    ['b-ballot-idr','Registrasi ballot','cal','321.750','Otomatis dari AUD di atas, tidak dapat dikembalikan',1],
+    ['b-visa-idr','Visa Application Charge','file','10.810.800','Otomatis dari AUD di atas',1],
+    ['b-mcu','Medical Check-Up (MCU)','pulse','1.500.000','Klinik resmi panel Australia'],
+    ['b-biometrik','Biometrik VFS Global Jakarta','scan','800.000','Service fee + kurir dokumen'],
+    ['b-translasi','Translasi dokumen','type','300.000','Jika diperlukan (opsional)']]],
+  ['C · Keberangkatan','#E08A3C',[
+    ['c-tiket','Tiket pesawat one-way','plane','8.500.000','Mis. Surabaya → Melbourne/Sydney'],
+    ['c-asuransi','Asuransi perjalanan','shield','800.000','Disarankan, bukan wajib'],
+    ['c-modal-idr','Modal wajib ditunjukkan','wallet','64.350.000','Otomatis dari AUD di atas',1]]]
+];
+$('form-biaya').innerHTML = groups.map(([t,c,items])=>
+  `<div class="cat"><span style="background:${c}"></span>${t}</div><div class="stack">`+
+  items.map(([id,l,i,v,d,dis])=>field(id,l,i,{p:'Rp',v,idr:1,d,dis,full:1})).join('')+`</div>`).join('');
+document.querySelectorAll('i[data-i]').forEach(e=>e.outerHTML=ic(e.dataset.i));
+
+/* number count-up */
+function setNum(id,v,fmt){
+  const el=$(id), from=el._v||0; el._v=v; cancelAnimationFrame(el._r);
+  if(reduce||from===v){ el.textContent=fmt(v); return; }
+  const t0=performance.now();
+  (function step(t){ const p=Math.min(1,(t-t0)/450), e=1-Math.pow(1-p,3);
+    el.textContent=fmt(from+(v-from)*e); if(p<1) el._r=requestAnimationFrame(step); })(t0);
+}
+
+/* tabs */
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button,.panel').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $('p-'+b.dataset.t).classList.add('on'); scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}));
+
+/* rupiah input formatting */
+document.querySelectorAll('input[data-idr]:not([disabled])').forEach(el=>el.addEventListener('input',()=>{
+  const before=el.value.length, cur=el.selectionStart, d=el.value.replace(/\D/g,'');
+  el.value = d===''?'':parseInt(d,10).toLocaleString('id-ID');
+  const pos=Math.max(0,cur+el.value.length-before); el.setSelectionRange(pos,pos);
+}));
 
 function calcGaji(){
-  const wage = val('g-wage'), hours = val('g-hours'), kurs = val('g-kurs'), tax = val('g-tax'), sup = val('g-super');
-  const costs = ['c-sewa','c-makan','c-transport','c-pulsa','c-hiburan','c-oshc'].map(val);
-  const totalCostAUD = costs.reduce((a,b)=>a+b,0);
-
-  const kotorBulan = wage*hours*4.33;
-  const pajakBulan = kotorBulan*(tax/100);
-  const bersihBulan = kotorBulan - pajakBulan - totalCostAUD;
-  const superBulan = wage*hours*4.33*(sup/100)*kurs;
-
-  document.getElementById('g-save-idr').textContent = fmtIDR(bersihBulan*kurs);
-  document.getElementById('g-save-aud').textContent = '≈ ' + fmtAUD(bersihBulan);
-  document.getElementById('g-kotor').textContent = fmtAUD(kotorBulan);
-  document.getElementById('g-pajak').textContent = '-' + fmtAUD(pajakBulan);
-  document.getElementById('g-biaya').textContent = '-' + fmtAUD(totalCostAUD);
-  document.getElementById('g-bersih').textContent = fmtAUD(bersihBulan);
-  document.getElementById('g-super-out').textContent = fmtIDR(superBulan) + ' (≈ ' + fmtAUD(wage*hours*4.33*(sup/100)) + ')';
-
-  const periods = [
-    { label:'Per Hari (8 jam)', kotor: wage*8, biaya: totalCostAUD/(4.33*5) },
-    { label:'Per Minggu', kotor: wage*hours, biaya: totalCostAUD/4.33 },
-    { label:'Per Bulan', kotor: kotorBulan, biaya: totalCostAUD },
-    { label:'Per Tahun (52 mg)', kotor: wage*hours*52, biaya: totalCostAUD*12 },
-  ];
-  const box = document.getElementById('g-periods');
-  box.innerHTML = '';
-  periods.forEach(p=>{
-    const pajak = p.kotor*(tax/100);
-    const bersih = p.kotor - pajak - p.biaya;
-    const div = document.createElement('div');
-    div.className = 'period-card';
-    div.innerHTML = `
-      <div class="ptitle">${p.label}</div>
-      <div class="prow"><span>Kotor</span><span>${fmtAUD(p.kotor)}</span></div>
-      <div class="prow"><span>Pajak</span><span>-${fmtAUD(pajak)}</span></div>
-      <div class="prow"><span>Biaya hidup</span><span>-${fmtAUD(p.biaya)}</span></div>
-      <div class="pnet"><span>Bersih</span><span>${fmtAUD(bersih)}</span></div>
-      <div class="pidr-total"><span>Setara Rupiah</span><span>${fmtIDR(bersih*kurs)}</span></div>`;
-    box.appendChild(div);
-  });
+  const wage=val('g-wage'),hours=val('g-hours'),kurs=val('g-kurs'),tax=val('g-tax'),sup=val('g-super');
+  const cost=['c-sewa','c-makan','c-transport','c-pulsa','c-hiburan','c-oshc'].map(val).reduce((a,b)=>a+b,0);
+  const kotor=wage*hours*4.33, pajak=kotor*tax/100, bersih=kotor-pajak-cost, superAUD=kotor*sup/100;
+  setNum('g-save-idr',bersih*kurs,fIDR);
+  $('g-save-aud').textContent='≈ '+fAUD(bersih);
+  setNum('g-kotor',kotor,fAUD);
+  setNum('g-pajak',pajak,n=>'-'+fAUD(n));
+  setNum('g-biaya',cost,n=>'-'+fAUD(n));
+  setNum('g-bersih',bersih,fAUD);
+  setNum('g-super-idr',superAUD*kurs,fIDR);
+  $('g-super-aud').textContent='≈ '+fAUD(superAUD);
+  $('s-base').textContent=fAUD(kotor);
+  $('s-year').textContent=fIDR(superAUD*12*kurs)+' (≈ '+fAUD(superAUD*12)+')';
+  const P=[['Per hari (8 jam)',wage*8,cost/(4.33*5)],['Per minggu',wage*hours,cost/4.33],['Per bulan',kotor,cost],['Per tahun (52 mg)',wage*hours*52,cost*12]];
+  $('g-periods').innerHTML=P.map(([l,k,b])=>{ const pj=k*tax/100, n=k-pj-b;
+    return `<div class="pc"><h3>${ic('clock')}${l}</h3><div>Kotor<b>${fAUD(k)}</b></div><div>Pajak<b class="neg">-${fAUD(pj)}</b></div><div>Biaya hidup<b class="neg">-${fAUD(b)}</b></div><div class="tot">Bersih<b>${fAUD(n)}</b></div><div class="idr">Setara<b>${fIDR(n*kurs)}</b></div></div>`;}).join('');
 }
-['g-wage','g-hours','g-kurs','g-tax','g-super','c-sewa','c-makan','c-transport','c-pulsa','c-hiburan','c-oshc']
-  .forEach(id=>document.getElementById(id).addEventListener('input', calcGaji));
+['g-wage','g-hours','g-kurs','g-tax','g-super','c-sewa','c-makan','c-transport','c-pulsa','c-hiburan','c-oshc'].forEach(id=>$(id).addEventListener('input',calcGaji));
 
-const catColors = { a:'#1D5FBF', b:'#1E8E5A', c:'#C0392B' };
-
+const bar=$('bar'), cols=['#0F8F7F','#6D4AC2','#E08A3C'], names=['A · Persiapan Indonesia','B · Ballot & Visa','C · Keberangkatan'];
+bar.innerHTML=cols.map(c=>`<i style="background:${c}"></i>`).join('');
 function calcBiaya(){
-  const kurs = val('b-kurs'), visaAUD = val('b-visaaud'), modalAUD = val('b-modalaud');
-  const visaIDR = visaAUD*kurs, modalIDR = modalAUD*kurs;
-  document.getElementById('b-visa-idr').value = Math.round(visaIDR).toLocaleString('id-ID');
-  document.getElementById('c-modal-idr').value = Math.round(modalIDR).toLocaleString('id-ID');
-
-  const subtotalA = ['a-paspor','a-skck','a-kursus','a-ielts'].map(val).reduce((x,y)=>x+y,0);
-  const subtotalB = val('b-sduwhv') + visaIDR + val('b-mcu') + val('b-biometrik') + val('b-translasi');
-  const subtotalC = val('c-tiket') + val('c-asuransi') + modalIDR;
-  const total = subtotalA + subtotalB + subtotalC;
-  const murni = total - modalIDR;
-
-  document.getElementById('sum-a').textContent = fmtIDR(subtotalA);
-  document.getElementById('sum-b').textContent = fmtIDR(subtotalB);
-  document.getElementById('sum-c').textContent = fmtIDR(subtotalC);
-  document.getElementById('b-total-idr').textContent = fmtIDR(total);
-  document.getElementById('b-total-aud').textContent = '≈ ' + fmtAUD0(total/kurs);
-  document.getElementById('b-murni').textContent = fmtIDR(murni);
-
-  const bar = document.getElementById('barchart');
-  const legend = document.getElementById('legend');
-  bar.innerHTML = ''; legend.innerHTML = '';
-  [['A. Persiapan Indonesia', subtotalA, catColors.a], ['B. SDUWHV & Visa', subtotalB, catColors.b], ['C. Keberangkatan', subtotalC, catColors.c]].forEach(([label,amount,color])=>{
-    const p = total===0 ? 0 : (amount/total)*100;
-    const seg = document.createElement('div');
-    seg.style.width = p+'%'; seg.style.background = color; seg.style.height='100%';
-    bar.appendChild(seg);
-    const li = document.createElement('span');
-    li.innerHTML = `<span class="dot" style="background:${color}"></span>${label} (${fmtPct(total===0?0:amount/total)})`;
-    legend.appendChild(li);
-  });
+  const kurs=val('b-kurs'), visa=val('b-visaaud')*kurs, ballot=val('b-ballotaud')*kurs, modal=val('b-modalaud')*kurs;
+  $('b-visa-idr').value=Math.round(visa).toLocaleString('id-ID');
+  $('c-modal-idr').value=Math.round(modal).toLocaleString('id-ID');
+  $('b-ballot-idr').value=Math.round(ballot).toLocaleString('id-ID');
+  const A=['a-paspor','a-skck','a-kursus','a-ielts'].map(val).reduce((x,y)=>x+y,0);
+  const B=ballot+visa+val('b-mcu')+val('b-biometrik')+val('b-translasi');
+  const C=val('c-tiket')+val('c-asuransi')+modal, T=A+B+C;
+  setNum('sum-a',A,fIDR); setNum('sum-b',B,fIDR); setNum('sum-c',C,fIDR);
+  setNum('b-total-idr',T,fIDR); setNum('b-murni',T-modal,fIDR);
+  $('b-total-aud').textContent='≈ '+fAUD0(kurs?T/kurs:0);
+  const S=[A,B,C];
+  bar.querySelectorAll('i').forEach((el,k)=>el.style.width=(T?S[k]/T*100:0)+'%');
+  $('legend').innerHTML=S.map((s,k)=>`<span><em style="background:${cols[k]}"></em>${names[k]} (${fPct(T?s/T:0)})</span>`).join('');
 }
-['b-kurs','b-visaaud','b-modalaud','a-paspor','a-skck','a-kursus','a-ielts','b-sduwhv','b-mcu','b-biometrik','b-translasi','c-tiket','c-asuransi']
-  .forEach(id=>document.getElementById(id).addEventListener('input', calcBiaya));
+['b-kurs','b-visaaud','b-modalaud','a-paspor','a-skck','a-kursus','a-ielts','b-ballotaud','b-mcu','b-biometrik','b-translasi','c-tiket','c-asuransi'].forEach(id=>$(id).addEventListener('input',calcBiaya));
 
-calcGaji();
-calcBiaya();
+const root=document.documentElement, tg=$('tg');
+function applyTheme(t){root.dataset.theme=t; tg.innerHTML=ic(t==='dark'?'sun':'moon'); tg.setAttribute('aria-label',t==='dark'?'Ganti ke mode terang':'Ganti ke mode gelap');}
+let th='light';
+applyTheme(th);
+tg.addEventListener('click',()=>{th=th==='dark'?'light':'dark'; applyTheme(th);});
+
+calcGaji(); calcBiaya();
 </script>
 </body>
 </html>
